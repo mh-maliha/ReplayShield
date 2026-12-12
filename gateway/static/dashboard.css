@@ -1,0 +1,33 @@
+:root {
+  --bg: #f5f6f8; --panel: #ffffff; --text: #1d2330; --muted: #677085; --line: #e2e5eb;
+  --ok: #1f8a4c; --bad: #c0392b; --warn: #b7791f; --accent: #2f5bd3;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font: 14px/1.45 "Segoe UI", system-ui, sans-serif; background: var(--bg); color: var(--text); }
+header { display: flex; align-items: center; justify-content: space-between; padding: 16px 28px; background: #1d2330; color: #fff; }
+header h1 { margin: 0; font-size: 20px; font-weight: 600; }
+header h1 span { font-weight: 400; color: #aab3c5; font-size: 14px; margin-left: 8px; }
+.pill { padding: 4px 12px; border-radius: 999px; background: #3a4255; font-size: 12px; }
+.pill.up { background: var(--ok); }
+.pill.down { background: var(--bad); }
+main { padding: 24px 28px; max-width: 1400px; margin: 0 auto; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; margin-bottom: 28px; }
+.tile { background: var(--panel); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 6px; padding: 12px 14px; }
+.tile.ok { border-left-color: var(--ok); }
+.tile.bad { border-left-color: var(--bad); }
+.tile.warn { border-left-color: var(--warn); }
+.tile .label { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .03em; }
+.tile .value { font-size: 28px; font-weight: 600; font-variant-numeric: tabular-nums; }
+h2 { font-size: 16px; margin: 0 0 10px; }
+h2 small { color: var(--muted); font-weight: 400; font-size: 12px; margin-left: 8px; }
+.table-wrap { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+th { background: #fafbfc; color: var(--muted); font-weight: 600; font-size: 12px; }
+td.detail { white-space: normal; min-width: 260px; color: var(--muted); }
+td.mono { font-family: Consolas, monospace; font-size: 12px; }
+.badge { display: inline-block; padding: 1px 8px; border-radius: 4px; font-size: 12px; font-weight: 600; color: #fff; }
+.badge.ACCEPTED { background: var(--ok); }
+.badge.REJECTED { background: var(--bad); }
+.badge.ERROR { background: var(--warn); }
+.note { color: var(--muted); font-size: 12px; margin-top: 16px; }

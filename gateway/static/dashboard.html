@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ReplayShield Monitor</title>
+  <link rel="stylesheet" href="/dashboard/dashboard.css">
+</head>
+<body>
+  <header>
+    <h1>ReplayShield <span>security gateway monitor</span></h1>
+    <div id="health" class="pill">connecting...</div>
+  </header>
+
+  <main>
+    <section class="tiles" aria-label="Request statistics">
+      <div class="tile"><div class="label">Total requests</div><div class="value" id="total_requests">-</div></div>
+      <div class="tile ok"><div class="label">Accepted</div><div class="value" id="accepted_requests">-</div></div>
+      <div class="tile bad"><div class="label">Rejected</div><div class="value" id="rejected_requests">-</div></div>
+      <div class="tile bad"><div class="label">Replay attempts</div><div class="value" id="replay_attempts">-</div></div>
+      <div class="tile warn"><div class="label">Invalid signatures</div><div class="value" id="invalid_signatures">-</div></div>
+      <div class="tile warn"><div class="label">Expired requests</div><div class="value" id="expired_requests">-</div></div>
+      <div class="tile warn"><div class="label">Future timestamps</div><div class="value" id="future_timestamps">-</div></div>
+      <div class="tile warn"><div class="label">Missing / malformed</div><div class="value" id="missing_or_malformed">-</div></div>
+      <div class="tile"><div class="label">Backend errors</div><div class="value" id="backend_errors">-</div></div>
+    </section>
+
+    <section>
+      <h2>Recent security events <small id="updated"></small></h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Time</th><th>Decision</th><th>Category</th><th>Status</th><th>Method</th><th>Path</th><th>Nonce</th><th>Client</th><th>Detail</th></tr>
+          </thead>
+          <tbody id="events"><tr><td colspan="9">Loading...</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+    <p class="note">Local educational prototype. Protects only the requests that pass through this gateway; it is not network-wide protection.</p>
+  </main>
+  <script src="/dashboard/dashboard.js"></script>
+</body>
+</html>
